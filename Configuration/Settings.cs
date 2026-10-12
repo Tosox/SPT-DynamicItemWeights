@@ -17,12 +17,12 @@ namespace Tosox.DynamicItemWeights.Configuration
                 new ConfigDescription("Untick to disable dynamic item weights",
                     null, Order(0)));
 
-            DefaultTareFraction = config.Bind(GeneralSection, "Default Tare Fraction", 0.125f,
+            DefaultTareFraction = config.Bind(GeneralSection, "Default Tare Fraction", 0.12f,
                 new ConfigDescription("Fallback tare weight as fraction of original weight",
                     new AcceptableValueRange<float>(0.0f, 1.0f), Order(1)));
 
             VerboseLogging = config.Bind(DebugSection, "Verbose Logging", false,
-                new ConfigDescription("Log every weight adjustment",
+                new ConfigDescription("Write additional details to the log for troubleshooting",
                     null, Order(2)));
         }
 

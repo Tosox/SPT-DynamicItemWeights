@@ -24,7 +24,7 @@
 
 * **Enabled**: Toggle dynamic item weights on/off
 * **Default Tare Fraction**: Fallback tare weight as a fraction of the full item weight
-* **Verbose Logging**: Log every single weight adjustment (troubleshooting only)
+* **Verbose Logging**: Write additional details to the log for troubleshooting
 
 ### tareweights.jsonc
 

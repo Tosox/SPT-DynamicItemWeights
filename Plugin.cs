@@ -12,7 +12,7 @@ namespace Tosox.DynamicItemWeights
     public class Plugin : BaseUnityPlugin
     {
         internal const string PluginName = "Dynamic Item Weights";
-        internal const string PluginVersion = "1.2.0";
+        internal const string PluginVersion = "1.2.1";
         internal const string PluginAuthor = "Tosox";
         internal const string PluginSource = "https://gitlab.com/Tosox/SPT-DynamicItemWeights";
 

@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.2.1
+* Fix log spam and hitches when an item has no tare weight entry
+* Add tare weights for Sanitar's health kits
+* Change default tare fraction from 0.125 to 0.12
+* Improve logging
+
 ## v1.2.0
 * Compatibility update for SPT 4.1
 * Fixed player weight updates when item resources change

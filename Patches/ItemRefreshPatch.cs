@@ -1,3 +1,4 @@
+using EFT;
 using EFT.InventoryLogic;
 using HarmonyLib;
 using SPT.Reflection.Patching;
@@ -21,7 +22,7 @@ namespace Tosox.DynamicItemWeights.Patches
                 return;
 
             // Only items whose weight this mod actually changes are worth a recalculation
-            if (!UsageHelper.TryGetUsageFraction(__instance, out _))
+            if (!UsageHelper.TryGetUsageFraction(__instance, out float usage))
                 return;
 
             if (!(__instance.Owner is InventoryController controller) || controller.Inventory == null)
@@ -30,6 +31,9 @@ namespace Tosox.DynamicItemWeights.Patches
             // Hand the game its own event type so its equipment check still decides what counts
             controller.Inventory.UpdateTotalWeight(
                 new ItemEventArgs(__instance, CommandStatus.Succeed, __instance.Owner, __instance.CurrentAddress));
+
+            if (Settings.VerboseLogging.Value)
+                Plugin.Log.LogInfo($"Item '{__instance.LocalizedName()}' ({__instance.StringTemplateId}) refreshed for '{controller.Name}': usage {usage}, weight {__instance.Weight}");
         }
     }
 }
