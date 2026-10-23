@@ -14,7 +14,7 @@ namespace Tosox.DynamicItemWeights
         internal const string PluginName = "Dynamic Item Weights";
         internal const string PluginVersion = "1.2.1";
         internal const string PluginAuthor = "Tosox";
-        internal const string PluginSource = "https://gitlab.com/Tosox/SPT-DynamicItemWeights";
+        internal const string PluginSource = "https://github.com/Tosox/SPT-DynamicItemWeights";
 
         internal static readonly string PluginFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
         internal static readonly string ConfigFolder = Path.Combine(PluginFolder, Assembly.GetExecutingAssembly().GetName().Name);
