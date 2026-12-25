@@ -1,7 +1,7 @@
 using EFT;
 using EFT.InventoryLogic;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Reflection;
 using Tosox.DynamicItemWeights.Configuration;
 using Tosox.DynamicItemWeights.Helpers;
@@ -12,7 +12,7 @@ namespace Tosox.DynamicItemWeights.Patches
     {
         protected override MethodBase GetTargetMethod()
         {
-            return AccessTools.Method(typeof(Item), nameof(Item.RaiseRefreshEvent), new[] { typeof(bool), typeof(bool) });
+            return AccessTools.Method(typeof(Item), nameof(Item.RaiseRefreshEvent), [typeof(bool), typeof(bool)]);
         }
 
         [PatchPostfix]
@@ -25,7 +25,7 @@ namespace Tosox.DynamicItemWeights.Patches
             if (!UsageHelper.TryGetUsageFraction(__instance, out float usage))
                 return;
 
-            if (!(__instance.Owner is InventoryController controller) || controller.Inventory == null)
+            if (__instance.Owner is not InventoryController controller || controller.Inventory == null)
                 return;
 
             // Hand the game its own event type so its equipment check still decides what counts

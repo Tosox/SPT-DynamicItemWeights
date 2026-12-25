@@ -1,6 +1,7 @@
 ﻿# Dynamic Item Weights
 
-[![Total Downloads](https://img.shields.io/github/downloads/Tosox/SPT-DynamicItemWeights/total.svg?label=Downloads%20(All%20Time))](https://github.com/Tosox/SPT-DynamicItemWeights/releases) [![Latest Release Downloads](https://img.shields.io/github/downloads/Tosox/SPT-DynamicItemWeights/latest/total.svg?label=Downloads%20(Latest%20Release))](https://github.com/Tosox/SPT-DynamicItemWeights/releases/latest)
+[![Total Downloads](https://img.shields.io/github/downloads/Tosox/SPT-DynamicItemWeights/total.svg?label=Downloads%20(All%20Time))](https://github.com/Tosox/SPT-DynamicItemWeights/releases)
+[![Latest Release Downloads](https://img.shields.io/github/downloads/Tosox/SPT-DynamicItemWeights/latest/total.svg?label=Downloads%20(Latest%20Release))](https://github.com/Tosox/SPT-DynamicItemWeights/releases/latest)
 
 ## 📜 Description
 
@@ -28,15 +29,17 @@
 
 ### tareweights.jsonc
 
-A JSONC file mapping the item template ID to the tare weight in kilograms, that is, what the
-item still weighs once it is fully used up
+Your own tare weights, which replace the [default ones](DynamicItemWeights/Resources/tareweights.jsonc).
+The file is created next to the plugin DLL on the first start and is not part of the release, so updates don't overwrite it.
+
+It maps the item template ID to the tare weight in kilograms, that is, what the item still weighs once it is fully used up
 ```jsonc
 {
     "57513f07245977207e26a311": 0.030, // Pack of apple juice
     "5d1b36a186f7742523398433": 2.500  // Metal fuel tank
 }
 ```
-> If an item is missing, the plugin uses `Default Tare Fraction` of the original weight
+> If an item is in neither of the two files, the plugin uses `Default Tare Fraction` of the original weight
 
 ## 📝 Changelog
 
@@ -44,10 +47,10 @@ You can check out the latest changes in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## 📷 Preview
 
-<img src="readme-res/fuel_full.png" alt="fuel_full" width="500"/>
-<br/>
-<img src="readme-res/fuel_used.png" alt="fuel_used" width="500"/>
+| Full | Partly used |
+| :---: | :---: |
+| <img src="readme-res/fuel_full.png" alt="fuel_full" width="400"/> | <img src="readme-res/fuel_used.png" alt="fuel_used" width="400"/> |
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.

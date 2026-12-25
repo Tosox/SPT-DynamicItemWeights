@@ -1,7 +1,7 @@
 using EFT;
 using EFT.InventoryLogic;
 using HarmonyLib;
-using SPT.Reflection.Patching;
+using SPTushonka.Reflection.Patching;
 using System.Collections.Generic;
 using System.Reflection;
 using Tosox.DynamicItemWeights.Configuration;
@@ -12,7 +12,7 @@ namespace Tosox.DynamicItemWeights.Patches
 {
     internal class ItemWeightPatch : ModulePatch
     {
-        private static readonly HashSet<string> _reportedMissing = new HashSet<string>();
+        private static readonly HashSet<string> _reportedMissing = [];
 
         protected override MethodBase GetTargetMethod()
         {
@@ -26,7 +26,7 @@ namespace Tosox.DynamicItemWeights.Patches
                 return;
 
             // Only modify items with consumable usage, and leave full ones alone
-            if (!UsageHelper.TryGetUsageFraction(__instance, out float usage) || usage >= 0.9999f)
+            if (!UsageHelper.TryGetUsageFraction(__instance, out float usage) || usage >= 1.0f)
                 return;
 
             float original = __result;

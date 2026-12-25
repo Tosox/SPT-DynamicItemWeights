@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.0
+* Compatibility update for SPT 5.0
+* Add tare weights for the YMXC water bottle and the Tigzresq splint
+* `tareweights.jsonc` now only holds your own tare weights and is no longer overwritten by updates
+
 ## v1.2.1
 * Fix log spam and hitches when an item has no tare weight entry
 * Add tare weights for Sanitar's health kits
