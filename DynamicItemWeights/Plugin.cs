@@ -17,12 +17,7 @@ namespace Tosox.DynamicItemWeights
         {
             Log = base.Log;
             Settings.Init(Config);
-
-            if (!TareWeightDB.Load())
-            {
-                Log.LogWarning("Plugin will be disabled");
-                return;
-            }
+            TareWeightDB.Load();
 
             new ItemWeightPatch().Enable();
             new ItemRefreshPatch().Enable();

@@ -29,15 +29,17 @@
 
 ### tareweights.jsonc
 
-A JSONC file mapping the item template ID to the tare weight in kilograms, that is, what the
-item still weighs once it is fully used up
+Your own tare weights, which replace the [default ones](DynamicItemWeights/Resources/tareweights.jsonc).
+The file is created next to the plugin DLL on the first start and is not part of the release, so updates don't overwrite it.
+
+It maps the item template ID to the tare weight in kilograms, that is, what the item still weighs once it is fully used up
 ```jsonc
 {
     "57513f07245977207e26a311": 0.030, // Pack of apple juice
     "5d1b36a186f7742523398433": 2.500  // Metal fuel tank
 }
 ```
-> If an item is missing, the plugin uses `Default Tare Fraction` of the original weight
+> If an item is in neither of the two files, the plugin uses `Default Tare Fraction` of the original weight
 
 ## 📝 Changelog
 
