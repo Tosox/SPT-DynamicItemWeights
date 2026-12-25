@@ -9,9 +9,9 @@
 
 ## ✨ Features
 
-* Adjusts weight for items dynamically based on their usage
-* In-game configuration settings for fine-tuning
-* Tare weights fully configurable via `tareweights.jsonc`
+* Makes medical items, food, drinks, fuel and repair kits lighter as you use them up
+* Updates your carried weight as soon as an item is used
+* Comes with tare weights for all vanilla items, which you can change or extend
 
 ## 📁 Installation
 
@@ -19,27 +19,29 @@
 * Copy the `BepInEx` folder into your SPT folder
 * Start the game
 
-## 🛠️ Configuration
+## ⚙️ Configuration
 
-### In-game menu
+| Setting | Default | Description |
+| --- | --- | --- |
+| `Enabled` | `true` | Untick to disable dynamic item weights |
+| `Default Tare Fraction` | `12%` | Fallback tare weight as fraction of original weight |
+| `Verbose Logging` | `false` | Write additional details to the log for troubleshooting |
 
-* **Enabled**: Toggle dynamic item weights on/off
-* **Default Tare Fraction**: Fallback tare weight as a fraction of the full item weight
-* **Verbose Logging**: Write additional details to the log for troubleshooting
+### Custom tare weights
 
-### tareweights.jsonc
+The tare weight is what an item still weighs once it is fully used up. The mod has [default values](DynamicItemWeights/Resources/tareweights.jsonc) for all vanilla items.
+To change them or add modded items, edit `BepInEx/plugins/Tosox.DynamicItemWeights/tareweights.jsonc`, which is created on the first start, and restart the game.
 
-Your own tare weights, which replace the [default ones](DynamicItemWeights/Resources/tareweights.jsonc).
-The file is created next to the plugin DLL on the first start and is not part of the release, so updates don't overwrite it.
+Each entry maps an item ID to its tare weight in kilograms:
 
-It maps the item template ID to the tare weight in kilograms, that is, what the item still weighs once it is fully used up
 ```jsonc
 {
     "57513f07245977207e26a311": 0.030, // Pack of apple juice
     "5d1b36a186f7742523398433": 2.500  // Metal fuel tank
 }
 ```
-> If an item is in neither of the two files, the plugin uses `Default Tare Fraction` of the original weight
+
+Your entries replace the default ones and are not overwritten by updates. Items without any entry use the `Default Tare Fraction`.
 
 ## 📝 Changelog
 
