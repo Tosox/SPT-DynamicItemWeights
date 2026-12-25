@@ -6,6 +6,7 @@
 	"5e8f3423fd7471236e6e3b64": 0.050, // Bottle of Norvinsky Yadreniy premium kvass (0.6L)
 	"57513fcc24597720a31c09a6": 0.030, // Pack of Vita juice
 	"5448fee04bdc2dbc018b4567": 0.050, // Bottle of water (0.6L)
+	"6a3557f841667bc4bb00fea4": 0.150, // Bottle of YMXC water
 
 	// Food
 	"5bc9b156d4351e00367fbce9": 0.250, // Jar of DevilDog mayo
@@ -34,6 +35,7 @@
 	"5755383e24597772cb798966": 0.008, // Vaseline balm
 	"5e99711486f7744bfc4af328": 0.150, // Sanitar's first aid kit
 	"5e99735686f7744bfc4af32c": 0.100, // Sanitar kit
+	"6937ecf8628ee476240c07cb": 0.000, // Tigzresq splint
 
 	// Repair Kits
 	"591094e086f7747caa7bb2ef": 4.000, // Body armor repair kit
