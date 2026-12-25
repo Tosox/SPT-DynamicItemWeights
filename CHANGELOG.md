@@ -1,5 +1,8 @@
 # Changelog
 
+## v1.3.0
+* Compatibility update for SPT 5.0
+
 ## v1.2.1
 * Fix log spam and hitches when an item has no tare weight entry
 * Add tare weights for Sanitar's health kits

@@ -1,15 +1,22 @@
-using Newtonsoft.Json;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Text.Json;
 
 namespace Tosox.DynamicItemWeights.Helpers
 {
     internal static class TareWeightDB
     {
-        private static readonly string ConfigPath = Path.Combine(Plugin.ConfigFolder, "tareweights.jsonc");
+        private static readonly string ConfigPath = Path.Combine(
+            Path.GetDirectoryName(typeof(TareWeightDB).Assembly.Location), "tareweights.jsonc");
 
-        private static Dictionary<string, float> _tareWeights = new Dictionary<string, float>();
+        private static readonly JsonSerializerOptions JsonOptions = new()
+        {
+            ReadCommentHandling = JsonCommentHandling.Skip,
+            AllowTrailingCommas = true
+        };
+
+        private static Dictionary<string, float> _tareWeights = [];
 
         internal static bool Load()
         {
@@ -21,7 +28,7 @@ namespace Tosox.DynamicItemWeights.Helpers
 
             try
             {
-                var weights = JsonConvert.DeserializeObject<Dictionary<string, float>>(File.ReadAllText(ConfigPath));
+                var weights = JsonSerializer.Deserialize<Dictionary<string, float>>(File.ReadAllText(ConfigPath), JsonOptions);
                 if (weights == null)
                 {
                     Plugin.Log.LogError("Failed to load tare weights: deserialized data is null");

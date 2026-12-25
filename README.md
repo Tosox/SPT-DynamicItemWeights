@@ -1,6 +1,7 @@
 ﻿# Dynamic Item Weights
 
-[![Total Downloads](https://img.shields.io/github/downloads/Tosox/SPT-DynamicItemWeights/total.svg?label=Downloads%20(All%20Time))](https://github.com/Tosox/SPT-DynamicItemWeights/releases) [![Latest Release Downloads](https://img.shields.io/github/downloads/Tosox/SPT-DynamicItemWeights/latest/total.svg?label=Downloads%20(Latest%20Release))](https://github.com/Tosox/SPT-DynamicItemWeights/releases/latest)
+[![Total Downloads](https://img.shields.io/github/downloads/Tosox/SPT-DynamicItemWeights/total.svg?label=Downloads%20(All%20Time))](https://github.com/Tosox/SPT-DynamicItemWeights/releases)
+[![Latest Release Downloads](https://img.shields.io/github/downloads/Tosox/SPT-DynamicItemWeights/latest/total.svg?label=Downloads%20(Latest%20Release))](https://github.com/Tosox/SPT-DynamicItemWeights/releases/latest)
 
 ## 📜 Description
 
@@ -44,10 +45,10 @@ You can check out the latest changes in [`CHANGELOG.md`](CHANGELOG.md).
 
 ## 📷 Preview
 
-<img src="readme-res/fuel_full.png" alt="fuel_full" width="500"/>
-<br/>
-<img src="readme-res/fuel_used.png" alt="fuel_used" width="500"/>
+| Full | Partly used |
+| :---: | :---: |
+| <img src="readme-res/fuel_full.png" alt="fuel_full" width="400"/> | <img src="readme-res/fuel_used.png" alt="fuel_used" width="400"/> |
 
 ## 📄 License
 
-Distributed under the MIT License. See `LICENSE` for more information.
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for more information.

@@ -1,41 +1,33 @@
 using BepInEx;
 using BepInEx.Logging;
-using System.IO;
-using System.Reflection;
+using BepInEx.Unity.IL2CPP;
 using Tosox.DynamicItemWeights.Configuration;
 using Tosox.DynamicItemWeights.Helpers;
 using Tosox.DynamicItemWeights.Patches;
 
 namespace Tosox.DynamicItemWeights
 {
-    [BepInPlugin("de.tosox.dynamicitemweights", PluginName, PluginVersion)]
-    public class Plugin : BaseUnityPlugin
+    [BepInPlugin(ModInfo.ModGuid, ModInfo.Name, ModInfo.Version)]
+    [BepInDependency("com.sptushonka.core", "~5.0.0")]
+    public class Plugin : BasePlugin
     {
-        internal const string PluginName = "Dynamic Item Weights";
-        internal const string PluginVersion = "1.2.1";
-        internal const string PluginAuthor = "Tosox";
-        internal const string PluginSource = "https://github.com/Tosox/SPT-DynamicItemWeights";
+        internal static new ManualLogSource Log { get; private set; }
 
-        internal static readonly string PluginFolder = Path.GetDirectoryName(Assembly.GetExecutingAssembly().Location);
-        internal static readonly string ConfigFolder = Path.Combine(PluginFolder, Assembly.GetExecutingAssembly().GetName().Name);
-
-        internal static ManualLogSource Log { get; private set; }
-
-        internal void Awake()
+        public override void Load()
         {
-            Log = Logger;
+            Log = base.Log;
             Settings.Init(Config);
 
             if (!TareWeightDB.Load())
             {
-                Logger.LogWarning("Plugin will be disabled");
+                Log.LogWarning("Plugin will be disabled");
                 return;
             }
 
             new ItemWeightPatch().Enable();
             new ItemRefreshPatch().Enable();
 
-            Logger.LogInfo("Plugin loaded successfully");
+            Log.LogInfo("Plugin loaded successfully");
         }
     }
 }
